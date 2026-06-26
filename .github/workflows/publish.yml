@@ -20,7 +20,9 @@ jobs:
         with:
           node-version: 20
           registry-url: "https://registry.npmjs.org"
-      - run: npm ci
+      # Skip install scripts: a transitive native dep (isolated-vm) tries to
+      # compile and isn't needed to build/lint/publish this node.
+      - run: npm ci --ignore-scripts
       - run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
