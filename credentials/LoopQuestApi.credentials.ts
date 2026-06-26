@@ -1,4 +1,9 @@
-import type { IAuthenticateGeneric, ICredentialType, INodeProperties } from "n8n-workflow";
+import type {
+  IAuthenticateGeneric,
+  ICredentialTestRequest,
+  ICredentialType,
+  INodeProperties,
+} from "n8n-workflow";
 
 export class LoopQuestApi implements ICredentialType {
   name = "loopQuestApi";
@@ -27,6 +32,15 @@ export class LoopQuestApi implements ICredentialType {
     type: "generic",
     properties: {
       headers: { Authorization: "=Bearer {{$credentials.apiKey}}" },
+    },
+  };
+
+  // n8n calls this to validate the credential: GET /api/v1/me returns the
+  // workspace for a valid key (200) or 401 otherwise.
+  test: ICredentialTestRequest = {
+    request: {
+      baseURL: "={{$credentials.baseUrl}}",
+      url: "/api/v1/me",
     },
   };
 }
