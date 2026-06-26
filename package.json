@@ -4,12 +4,22 @@
   "description": "n8n community node for LoopQuest — gamified human-in-the-loop review.",
   "keywords": ["n8n-community-node-package", "loopquest", "human-in-the-loop", "review", "ai"],
   "license": "MIT",
+  "author": {
+    "name": "Tom Phillips Labs",
+    "email": "tom@tomphillips.uk"
+  },
   "homepage": "https://loopquest.tomphillips.uk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TomPhillipsLabs/n8n-nodes-loopquest.git"
+  },
   "main": "index.js",
   "scripts": {
     "build": "tsc && gulp build:icons",
     "dev": "tsc --watch",
-    "prepublishOnly": "npm run build"
+    "lint": "eslint nodes credentials package.json",
+    "lintfix": "eslint nodes credentials package.json --fix",
+    "prepublishOnly": "npm run build && eslint -c .eslintrc.prepublish.js nodes credentials package.json"
   },
   "files": ["dist"],
   "n8n": {
@@ -22,6 +32,9 @@
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.3",
     "gulp": "^5",
     "n8n-workflow": "*",
     "typescript": "^5"

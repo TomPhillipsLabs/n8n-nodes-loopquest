@@ -62,12 +62,12 @@ export class LoopQuest implements INodeType {
         default: {},
         displayOptions: { show: { operation: ["create"] } },
         options: [
-          { displayName: "Title", name: "title", type: "string", default: "" },
-          { displayName: "Source", name: "source", type: "string", default: "n8n" },
+          { displayName: "Callback URL", name: "callbackUrl", type: "string", default: "", description: "Where LoopQuest POSTs the signed verdict" },
           { displayName: "External ID", name: "externalId", type: "string", default: "", description: "Echoed back in the verdict webhook" },
-          { displayName: "Callback URL", name: "callbackUrl", type: "string", default: "" },
-          { displayName: "Reviewers Required", name: "reviewsRequired", type: "number", default: 1 },
-          { displayName: "Idempotency Key", name: "idempotencyKey", type: "string", default: "" },
+          { displayName: "Idempotency Key", name: "idempotencyKey", type: "string", default: "", description: "Reuse to dedupe retried submissions" },
+          { displayName: "Reviewers Required", name: "reviewsRequired", type: "number", default: 1, description: "How many reviewers must agree" },
+          { displayName: "Source", name: "source", type: "string", default: "n8n", description: "Originating workflow identifier" },
+          { displayName: "Title", name: "title", type: "string", default: "", description: "Short title shown on the review card" },
         ],
       },
       // Get
