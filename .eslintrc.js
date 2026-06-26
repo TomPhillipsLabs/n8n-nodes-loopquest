@@ -22,6 +22,11 @@ module.exports = {
       files: ['./credentials/**/*.ts'],
       plugins: ['eslint-plugin-n8n-nodes-base'],
       extends: ['plugin:n8n-nodes-base/credentials'],
+      rules: {
+        // documentationUrl is a full external URL; the *-miscased autofix mangles it.
+        'n8n-nodes-base/cred-class-field-documentation-url-miscased': 'off',
+        'n8n-nodes-base/cred-class-field-documentation-url-not-http-url': 'off',
+      },
     },
     {
       files: ['./nodes/**/*.ts'],
