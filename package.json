@@ -1,0 +1,32 @@
+{
+  "name": "n8n-nodes-loopquest",
+  "version": "0.1.0",
+  "description": "n8n community node for LoopQuest — gamified human-in-the-loop review.",
+  "keywords": ["n8n-community-node-package", "loopquest", "human-in-the-loop", "review", "ai"],
+  "license": "MIT",
+  "homepage": "https://loopquest.tomphillips.uk",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "files": ["dist"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": ["dist/credentials/LoopQuestApi.credentials.js"],
+    "nodes": [
+      "dist/nodes/LoopQuest/LoopQuest.node.js",
+      "dist/nodes/LoopQuestTrigger/LoopQuestTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "gulp": "^5",
+    "n8n-workflow": "*",
+    "typescript": "^5"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
