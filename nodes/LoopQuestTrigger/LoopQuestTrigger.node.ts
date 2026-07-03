@@ -1,4 +1,5 @@
 import type {
+  IHookFunctions,
   IWebhookFunctions,
   INodeType,
   INodeTypeDescription,
@@ -31,6 +32,25 @@ export class LoopQuestTrigger implements INodeType {
       },
     ],
     properties: [],
+  };
+
+  // n8n requires these lifecycle methods on a trigger node that declares
+  // `webhooks`, or it can't activate the workflow when toggled on. LoopQuest
+  // registration is manual (the user pastes this node's Production URL into
+  // their Create Review Task `callback_url`), so there is nothing to
+  // auto-register or tear down — the methods are intentional no-ops.
+  webhookMethods = {
+    default: {
+      async checkExists(this: IHookFunctions): Promise<boolean> {
+        return true; // the webhook URL is always available; registration is manual
+      },
+      async create(this: IHookFunctions): Promise<boolean> {
+        return true; // user pastes the URL into LoopQuest manually
+      },
+      async delete(this: IHookFunctions): Promise<boolean> {
+        return true; // nothing to deregister automatically
+      },
+    },
   };
 
   async webhook(this: IWebhookFunctions): Promise<IWebhookResponseData> {
