@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-loopquest",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "n8n community node for LoopQuest — gamified human-in-the-loop review.",
   "keywords": [
     "n8n-community-node-package",
@@ -20,6 +20,9 @@
     "url": "git+https://github.com/TomPhillipsLabs/n8n-nodes-loopquest.git"
   },
   "main": "index.js",
+  "publishConfig": {
+    "provenance": true
+  },
   "scripts": {
     "build": "tsc && gulp build:icons",
     "dev": "tsc --watch",
